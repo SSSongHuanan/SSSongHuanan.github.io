@@ -1,0 +1,9 @@
+dataset,k,trials,different_top1,different_order10,different_set100
+scifact,0,3300,355,3202,0
+scifact,10,3300,52,2915,0
+scifact,60,3300,0,0,0
+scifact,100,3300,0,1168,0
+nfcorpus,0,3553,607,2242,6
+nfcorpus,10,3553,165,2017,0
+nfcorpus,60,3553,0,0,0
+nfcorpus,100,3553,23,998,0

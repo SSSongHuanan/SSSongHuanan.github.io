@@ -5,3 +5,4 @@ data/
 assets/
 results/runs.tsv.gz
 results/edits.csv
+results/extension_trials.csv.gz

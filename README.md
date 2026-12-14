@@ -18,6 +18,10 @@ python analyze.py
 python verify.py
 python diagnostics.py
 python figures.py
+python breakdown.py
+python extension.py
+python recovery.py
+python extra_tables.py
 ```
 
 The first experiment run downloads the two public archives from the [BEIR data host](https://github.com/beir-cellar/beir#beers-available-datasets) and verifies their SHA-256 hashes. For offline use, put the original [SciFact](https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/scifact.zip) and [NFCorpus](https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/nfcorpus.zip) zip files in `data/`. The original datasets remain subject to their respective terms. No model weights, API keys or training are needed.
@@ -50,10 +54,22 @@ RRF scores highest on the original queries in both collections. Repair ranks rel
 | [seeds.csv](results/seeds.csv) | 110 per-seed system evaluations including original queries |
 | [paired.csv](results/paired.csv) | 56 paired contrasts, percentile intervals and win/tie/loss counts |
 | [diagnostics.csv](results/diagnostics.csv) | Eligibility, trigger counts, exact token restoration, empty results and subgroups |
+| [breakdown.csv](results/breakdown.csv) | Contributions by list availability and edited-token outcome |
+| [extension.csv](results/extension.csv) | All seven exploratory configurations, two collections and four input conditions |
+| [rank_changes.csv](results/rank_changes.csv) | Ranking changes relative to the original fusion offset |
+| [recovery.csv](results/recovery.csv) | Cumulative hit counts at cutoffs 1 to 100 on the 690 newly empty trials |
 | [SciFact](results/scifact_mixture.csv) and [NFCorpus](results/nfcorpus_mixture.csv) | 101 mixture values and pointwise intervals per collection |
 | [refine-logs](refine-logs/) | Experiment plan, evidence report and paper outline |
 
 Running the scripts also writes `results/runs.tsv.gz` (34,265 top-100 lists), `results/edits.csv` (6,853 query inputs) and `assets/` (vector plots and LaTeX tables). The repository distributes the aggregate CSVs. Re-running generates the detailed traces locally. Repeated runs overwrite generated files.
+
+## Follow-up experiments
+
+These analyses followed the primary comparison. They reuse the saved rankings and same test queries. The extra configurations are exploratory. The public tables contain aggregate results. Running `extension.py` also writes the detailed decisions to `results/extension_trials.csv.gz`.
+
+* Vary the offset in reciprocal rank fusion over 0, 10, 60 and 100. Recombination at 60 must reproduce every original RRF ranking. A second scorer checks the two metrics for each recombined ranking.
+* Any chooses Repair if any eligible absent token has at least one candidate. Unique chooses it only when exactly one qualifying occurrence is absent and has exactly one candidate. Otherwise both return RRF at offset 60. The paired intervals in extension.csv compare nDCG@10 with that baseline.
+* Of 3,230 NFCorpus noise trials, 690 lose every exact match. Their contribution is 0.03172 of the pooled 0.05546 advantage of Repair over RRF. On these trials, 542 Repair and 428 RRF lists contain at least one judged relevant document in the top ten. A hit counts once even if many relevant documents occur. This differs from Recall@100.
 
 ## Research workflow
 
